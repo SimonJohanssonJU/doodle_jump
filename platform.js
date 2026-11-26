@@ -10,7 +10,7 @@ plankSpeed = -15;
 
 function setupPlatforms(number) {
   for (i = 0; i < number; i++) {
-    this.plankX[i] = random(0, 330);
+    this.plankX[i] = random(0, 300);
     this.plankY[i] = 600 - i * 80;
     //this.plankBreakable[i] = false;
     this.plankBroken[i] = false;
