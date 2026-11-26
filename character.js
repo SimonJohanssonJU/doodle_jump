@@ -1,12 +1,14 @@
 let charX = 200;
 let charY = 200;
 let isOnFloor = false;
-let isOnPlatform = false;
+let isOnPlatform = true;
 let charYSpeed = 5;
 
-function generateCharacter() {
-  //background(250, 245, 220);
+const gravity = 0.6;
+const jumpSpeed = -15;
+const floorY = 700;
 
+function generateCharacter() {
   stroke("black");
   strokeWeight(4);
   line(charX - 12, charY + 30, charX - 12, charY + 45);
@@ -52,10 +54,19 @@ function characterMovement() {
   if (keyIsDown(LEFT_ARROW)) {
     charX -= 10;
   }
+
   if (isOnFloor || isOnPlatform) {
-    charY -= 10;
     isOnFloor = false;
     isOnPlatform = false;
-    charYSpeed = -15;
+    charYSpeed = jumpSpeed;
+  }
+
+  charYSpeed += gravity;
+  charY += charYSpeed;
+
+  if (charY + 45 >= floorY) {
+    charY = floorY - 45;
+    charYSpeed = 0;
+    isOnFloor = true;
   }
 }
