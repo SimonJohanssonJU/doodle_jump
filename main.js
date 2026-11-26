@@ -3,10 +3,20 @@ import setupPlatforms from "./platform.js";
 import movePlatform from "./platform.js";
 import generateCharacter from "./character.js";
 import characterMovement from "./character.js";
+import startScreen from "./startscreen.js";
 
 numberOfPlatforms = 6;
 
 setupPlatforms(numberOfPlatforms);
+
+function draw() {
+  if (startScreen()) return; // shows the start screen until space is pressed
+
+  background(50, 175, 230);
+  generateCharacter();
+  generatePlatforms(numberOfPlatforms);
+  characterMovement();
+}
 
 function setup() {
   createCanvas(500, 700);
@@ -14,6 +24,7 @@ function setup() {
 
 function draw() {
   background(50, 175, 230);
+  rect(0, 680, width, 20);
   generateCharacter();
   generatePlatforms(numberOfPlatforms);
 
