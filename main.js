@@ -1,4 +1,6 @@
 import generatePlatforms from "./platform.js";
+import setupPlatforms from "./platform.js";
+import movePlatform from "./platform.js";
 import generateCharacter from "./character.js";
 
 numberOfPlatforms = 6;
@@ -14,6 +16,8 @@ function draw() {
   generateCharacter();
   generatePlatforms(numberOfPlatforms);
 }
+
+movePlatform();
 
 /*
 
