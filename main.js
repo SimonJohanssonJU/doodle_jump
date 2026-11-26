@@ -1,8 +1,9 @@
 import generatePlatforms from "./platform.js";
+import generateCharacter from "./character.js";
 
 numberOfPlatforms = 6;
 
-amountOfPlatforms(numberOfPlatforms);
+setupPlatforms(numberOfPlatforms);
 
 function setup() {
   createCanvas(500, 700);
@@ -10,6 +11,6 @@ function setup() {
 
 function draw() {
   background(50, 175, 230);
-
+  generateCharacter();
   generatePlatforms(numberOfPlatforms);
 }
