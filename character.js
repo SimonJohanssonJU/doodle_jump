@@ -1,5 +1,8 @@
 let charX = 200;
 let charY = 200;
+let isOnFloor = false;
+let isOnPlatform = false;
+let charYSpeed = 5;
 
 function generateCharacter() {
   //background(250, 245, 220);
