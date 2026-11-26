@@ -3,7 +3,7 @@ plankX = [];
 plankY = [];
 plankBreakable = [];
 plankBroken = [];
-plankSpeed = 5;
+plankSpeed = -1;
 
 function setupPlatforms(number) {
   for (i = 0; i < number; i++) {
@@ -17,8 +17,8 @@ function setupPlatforms(number) {
 function generatePlatforms(number) {
   for (i = 0; i < number; i++) {
     rect(plankX[i], plankY[i], 150, 30);
+
+    //this.plankY[i] -= plankSpeed;
   }
   plankX[0] = 165;
-
-  plankY[i] -= plankSpeed;
 }

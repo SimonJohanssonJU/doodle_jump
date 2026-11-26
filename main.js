@@ -14,3 +14,13 @@ function draw() {
   generateCharacter();
   generatePlatforms(numberOfPlatforms);
 }
+
+/*
+
+Check when character is att Y = 200
+Give speed to platforms making them go down
+While platforms are moving, stall the caharcter in midair
+When the platforms are not moving anymore, the character
+is affected by gravity again.
+
+*/
