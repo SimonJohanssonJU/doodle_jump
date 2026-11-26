@@ -3,12 +3,15 @@ plankX = [];
 plankY = [];
 plankBreakable = [];
 plankBroken = [];
+plankHeight = 15;
+plankWidth = 120;
+
 plankSpeed = -15;
 
 function setupPlatforms(number) {
   for (i = 0; i < number; i++) {
     this.plankX[i] = random(0, 330);
-    this.plankY[i] = 460 - i * 80;
+    this.plankY[i] = 600 - i * 80;
     //this.plankBreakable[i] = false;
     this.plankBroken[i] = false;
 
@@ -28,7 +31,7 @@ function generatePlatforms(number) {
     } else {
       fill("green");
     }
-    rect(plankX[i], plankY[i], 120, 15);
+    rect(this.plankX[i], this.plankY[i], plankWidth, plankHeight);
   }
 }
 
@@ -37,6 +40,19 @@ function movePlatform() {
     plankSpeed += 0.1;
   }
   this.plankY[i] -= plankSpeed;
+}
+
+function getPlankXPosition(i) {
+  return this.plankX[i];
+}
+function getPlankYPosition(i) {
+  return this.plankY[i];
+}
+function getPlankHeight() {
+  return plankHeight;
+}
+function getPlankWidth() {
+  return plankWidth;
 }
 
 /*

@@ -4,7 +4,9 @@ import movePlatform from "./platform.js";
 import generateCharacter from "./character.js";
 import characterMovement from "./character.js";
 
-numberOfPlatforms = 6;
+charYSpeed = 1;
+
+numberOfPlatforms = 7;
 
 setupPlatforms(numberOfPlatforms);
 
@@ -14,8 +16,8 @@ function setup() {
 
 function draw() {
   background(50, 175, 230);
-  generateCharacter();
   generatePlatforms(numberOfPlatforms);
+  generateCharacter();
 
   characterMovement();
 }
@@ -23,26 +25,28 @@ function draw() {
 movePlatform();
 
 function collisionDetection() {
-  if (
-    //Code for landing on a platform
-    charY + charH < platY + 5 &&
-    charY + charH > platY - 5 &&
-    charX + charW - 1 > platX &&
-    charX + 1 < platX + 100 &&
-    charYSpeed > 0
-  ) {
-    isOnPlatform = true;
-    charYSpeed = 0;
-    charY = platY - charH;
-  } else if (charY + charH < 400) {
-    // Gravity if statement
-    charYSpeed += gravity;
-    charY += charYSpeed;
-  } else {
-    // Character is on floor
-    isOnFloor = true;
-    charYSpeed = 0;
-    charY = 325;
+  for (i = 0; i < numberOfPlatforms; i++) {
+    if (
+      //Code for landing on a platform
+      getCharacterYPosition < getPlankYPosition(i) + 5 &&
+      getCharacterYPosition > getPlankYPosition(i) - 5 &&
+      getCharacterXPosition - 1 > getPlankXPosition(i) &&
+      getCharacterXPosition + 1 < getPlankXPosition(i) + getPlankWidth() &&
+      charYSpeed > 0
+    ) {
+      isOnPlatform = true;
+      charYSpeed = 0;
+      charY = platY - charH;
+    } else if (charY + charH < 400) {
+      // Gravity if statement
+      charYSpeed += gravity;
+      charY += charYSpeed;
+    } else {
+      // Character is on floor
+      isOnFloor = true;
+      charYSpeed = 0;
+      charY = 325;
+    }
   }
 }
 
