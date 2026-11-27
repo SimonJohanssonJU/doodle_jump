@@ -69,6 +69,10 @@ function collisionDetection() {
       charY = plankY[i] - 45;
       charYSpeed = 0;
       isOnPlatform = true;
+      if (i > highestPlank) {
+        score += 100;
+        highestPlank = i;
+      }
       break;
     }
   }
