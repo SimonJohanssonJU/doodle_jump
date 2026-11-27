@@ -56,26 +56,21 @@ function resetGame() {
 }
 
 function collisionDetection() {
-  if (
-    //Code for landing on a platform
-    charY + charH < platY + 5 &&
-    charY + charH > platY - 5 &&
-    charX + charW - 1 > platX &&
-    charX + 1 < platX + 100 &&
-    charYSpeed > 0
-  ) {
-    isOnPlatform = true;
-    charYSpeed = 0;
-    charY = platY - charH;
-  } else if (charY + charH < 400) {
-    // Gravity if statement
-    charYSpeed += gravity;
-    charY += charYSpeed;
-  } else {
-    // Character is on floor
-    isOnFloor = true;
-    charYSpeed = 0;
-    charY = 325;
+  if (charYSpeed <= 0) return;
+
+  let feetY = charY + 45;
+  let prevFeetY = feetY - charYSpeed;
+
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    let overlapsX = charX + 25 > plankX[i] && charX - 25 < plankX[i] + 120;
+    let crossedTop = prevFeetY <= plankY[i] && feetY >= plankY[i];
+
+    if (overlapsX && crossedTop && !plankBreakable[i]) {
+      charY = plankY[i] - 45;
+      charYSpeed = 0;
+      isOnPlatform = true;
+      break;
+    }
   }
 }
 
