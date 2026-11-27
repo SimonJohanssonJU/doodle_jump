@@ -27,13 +27,21 @@ function draw() {
   collisionDetection();
   drawScore();
   collisionDetection();
+
+  if (charY < 200) {
+    let shift = 200 - charY;
+    charY = 200;
+
+    for (let i = 0; i < numberOfPlatforms; i++) {
+      plankY[i] += shift;
+    }
+  }
 }
+//}
 
 function setup() {
   createCanvas(500, 700);
 }
-
-movePlatform();
 
 function drawScore() {
   textAlign(LEFT, TOP);
