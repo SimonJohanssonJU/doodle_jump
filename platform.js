@@ -1,7 +1,7 @@
 plankX = [];
 plankY = [];
+plankLandedOn = [];
 plankBreakable = [];
-plankBroken = [];
 plankHeight = 15;
 plankWidth = 120;
 plankSpeed = 10;
@@ -10,7 +10,7 @@ function setupPlatforms(number) {
   for (i = 0; i < number; i++) {
     this.plankX[i] = random(0, 300);
     this.plankY[i] = 600 - i * 80;
-    this.plankBroken[i] = false;
+    this.plankLandedOn[i] = false;
 
     if (Math.random() > 0.8) {
       this.plankBreakable[i] = true;
@@ -37,6 +37,7 @@ function checkPlatformYPosition(number) {
     if (this.plankY[i] > 750) {
       this.plankY[i] = -50;
       this.plankX[i] = random(0, 300);
+      this.plankLandedOn[i] = false;
       if (Math.random() > 0.8 && !plankBreakable[i - 1]) {
         this.plankBreakable[i] = true;
       } else {

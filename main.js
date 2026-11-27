@@ -79,10 +79,11 @@ function collisionDetection() {
       charY = plankY[i] - 45;
       charYSpeed = 0;
       isOnPlatform = true;
-      if (i > highestPlank) {
+      if (!plankLandedOn[i]) {
         score += 100;
         highestPlank = i;
       }
+      plankLandedOn[i] = true;
       break;
     }
   }
