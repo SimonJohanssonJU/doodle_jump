@@ -4,7 +4,6 @@ plankBreakable = [];
 plankBroken = [];
 plankHeight = 15;
 plankWidth = 120;
-
 plankSpeed = -15;
 
 function setupPlatforms(number) {
