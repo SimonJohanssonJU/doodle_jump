@@ -6,7 +6,7 @@ import characterMovement from "./character.js";
 import startScreen from "./startscreen.js";
 import deathScreen from "./deathscreen.js";
 
-numberOfPlatforms = 6;
+numberOfPlatforms = 10;
 
 let score = 0;
 let highestPlank = 0;
@@ -36,6 +36,8 @@ function draw() {
       plankY[i] += shift;
     }
   }
+
+  checkPlatformYPosition(numberOfPlatforms);
 }
 //}
 

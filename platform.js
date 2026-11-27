@@ -32,6 +32,20 @@ function generatePlatforms(number) {
   }
 }
 
+function checkPlatformYPosition(number) {
+  for (let i = 0; i < number; i++) {
+    if (this.plankY[i] > 750) {
+      this.plankY[i] = -50;
+      this.plankX[i] = random(0, 300);
+      if (Math.random() > 0.8 && !plankBreakable[i - 1]) {
+        this.plankBreakable[i] = true;
+      } else {
+        this.plankBreakable[i] = false;
+      }
+    }
+  }
+}
+
 /*
 Kolla y position på platformen, när den är utanför skärmen, 
 skapa en ny palttform
