@@ -4,7 +4,6 @@ export default function startScreen() {
   if (gameStarted) return false;
 
   if (keyIsDown(32)) {
-    // 32 = space bar
     gameStarted = true;
     return false;
   }
@@ -18,7 +17,7 @@ export default function startScreen() {
   textSize(48);
   text("JUMP GAME", width / 2, height / 3);
 
-  // Blinking prompt
+
   if (frameCount % 60 < 40) {
     noStroke();
     fill("black");

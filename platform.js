@@ -1,4 +1,3 @@
-// Variables for planks
 plankX = [];
 plankY = [];
 plankBreakable = [];
@@ -9,7 +8,6 @@ function setupPlatforms(number) {
   for (i = 0; i < number; i++) {
     this.plankX[i] = random(0, 300);
     this.plankY[i] = 600 - i * 80;
-    //this.plankBreakable[i] = false;
     this.plankBroken[i] = false;
 
     if (Math.random() > 0.8) {

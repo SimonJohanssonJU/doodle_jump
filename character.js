@@ -1,7 +1,7 @@
 let charX = 200;
 let charY = 200;
-let isOnFloor = false;
 let isOnPlatform = true;
+let gameOver = false;
 let charYSpeed = 5;
 
 const gravity = 0.6;
@@ -55,8 +55,7 @@ function characterMovement() {
     charX -= 10;
   }
 
-  if (isOnFloor || isOnPlatform) {
-    isOnFloor = false;
+  if (isOnPlatform) {
     isOnPlatform = false;
     charYSpeed = jumpSpeed;
   }
@@ -65,8 +64,6 @@ function characterMovement() {
   charY += charYSpeed;
 
   if (charY + 45 >= floorY) {
-    charY = floorY - 45;
-    charYSpeed = 0;
-    isOnFloor = true;
+    gameOver = true;
   }
 }
