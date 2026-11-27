@@ -67,3 +67,10 @@ function characterMovement() {
     gameOver = true;
   }
 }
+
+function getCharacterXPosition() {
+  return charX + 10;
+}
+function getCharacterYPosition() {
+  return charY + 45;
+}
