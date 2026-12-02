@@ -6,6 +6,12 @@ plankHeight = 15;
 plankWidth = 120;
 plankSpeed = 10;
 
+// Decides the starting position for planks
+// Randomizes the horizontal position except
+// for the first plank
+// Also randomizes if it is a breakable plank or
+// not again, making sure there can not be 2 breakable
+//  planks in a row.
 function setupPlatforms(number) {
   for (i = 0; i < number; i++) {
     this.plankX[i] = random(0, 300);
@@ -21,6 +27,7 @@ function setupPlatforms(number) {
   plankX[0] = 165;
 }
 
+// Draws all the planks
 function generatePlatforms(number) {
   for (i = 0; i < number; i++) {
     if (this.plankBreakable[i]) {
@@ -32,6 +39,12 @@ function generatePlatforms(number) {
   }
 }
 
+// Checks if a plank is outside of the screen. If it
+// is, it is put above the screen and recycled as a
+// new platform.
+// Also randomizes if it is a breakable plank or
+// not again, making sure there can not be 2 breakable
+//  planks in a row.
 function checkPlatformYPosition(number) {
   for (let i = 0; i < number; i++) {
     if (this.plankY[i] > 750) {
@@ -46,8 +59,3 @@ function checkPlatformYPosition(number) {
     }
   }
 }
-
-/*
-Kolla y position på platformen, när den är utanför skärmen, 
-skapa en ny palttform
-*/
