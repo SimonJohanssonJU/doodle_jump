@@ -1,3 +1,5 @@
+// We will not need any of these. All we need to
+// import are the classes, see row 11
 import generatePlatforms from "./platform.js";
 import setupPlatforms from "./platform.js";
 import generateCharacter from "./character.js";
@@ -5,12 +7,19 @@ import characterMovement from "./character.js";
 import startScreen from "./startscreen.js";
 import deathScreen from "./deathscreen.js";
 
+// Fixed code with classes
+import Plank from "./platform.js";
+
 let numberOfPlatforms = 10;
+let plank = [];
 
 let score = 0;
 
-// Setting up all the coordinates for the planks
-setupPlatforms(numberOfPlatforms);
+// Loop that creates an array of plank-objects and
+// sets up all the coordinates for the planks
+for (let i = 0; i < numberOfPlatforms; i++) {
+  plank[i] = new Plank(i);
+}
 
 function draw() {
   if (startScreen()) return; // shows the start screen until space is pressed
@@ -21,7 +30,10 @@ function draw() {
 
   background(50, 175, 230);
   generateCharacter();
-  generatePlatforms(numberOfPlatforms);
+  // Draws the planks
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    plank[i].generatePlatforms(i);
+  }
   characterMovement();
   collisionDetection();
   drawScore();
@@ -36,11 +48,19 @@ function draw() {
     charY = 200;
 
     for (let i = 0; i < numberOfPlatforms; i++) {
-      plankY[i] += shift;
+      plank[i].plankY += shift;
     }
   }
 
-  checkPlatformYPosition(numberOfPlatforms);
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    if (i < 1) {
+      plank[i].checkPlatformYPosition(
+        plank[numberOfPlatforms - 1].plankBreakable,
+      );
+    } else {
+      plank[i].checkPlatformYPosition(plank[i - 1].plankBreakable);
+    }
+  }
 }
 
 function setup() {
@@ -65,7 +85,10 @@ function resetGame() {
   gameOver = false;
 
   score = 0;
-  setupPlatforms(numberOfPlatforms);
+  //setupPlatforms(numberOfPlatforms);
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    plank[i] = new Plank(i);
+  }
 }
 
 // Checks collision by looking where the characters feet
@@ -74,7 +97,7 @@ function resetGame() {
 // and checks if the character has jumped on that platform
 // before. If they have, they just jump again, otherwise
 // they get points.
-function collisionDetection() {
+/*function collisionDetection() {
   if (charYSpeed <= 0) return;
 
   let feetY = charY + 45;
@@ -92,6 +115,36 @@ function collisionDetection() {
         score += 100;
       }
       plankLandedOn[i] = true;
+      break;
+    }
+  }
+}*/
+
+// Checks collision by looking where the characters feet
+// are as well as where they were to see if it is on a
+// plank, then sets its position to the planks y-position
+// and checks if the character has jumped on that platform
+// before. If they have, they just jump again, otherwise
+// they get points.
+function collisionDetection() {
+  if (charYSpeed <= 0) return;
+
+  let feetY = charY + 45;
+  let prevFeetY = feetY - charYSpeed;
+
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    let overlapsX =
+      charX + 25 > plank[i].plankX && charX - 25 < plank[i].plankX + 120;
+    let crossedTop = prevFeetY <= plank[i].plankY && feetY >= plank[i].plankY;
+
+    if (overlapsX && crossedTop && !plank[i].plankBreakable) {
+      charY = plank[i].plankY - 45;
+      charYSpeed = 0;
+      isOnPlatform = true;
+      if (!plank[i].plankLandedOn) {
+        score += 100;
+      }
+      plank[i].plankLandedOn = true;
       break;
     }
   }
