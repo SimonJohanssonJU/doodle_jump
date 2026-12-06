@@ -1,19 +1,20 @@
 export default class Plank {
-  plankX;
-  plankY;
-  plankLandedOn;
-  plankBreakable;
-
-  plankHeight = 15;
-  plankWidth = 120;
-  plankSpeed = 10;
-
   // Constructor for planks
   constructor(i) {
+    // The size and speed of every plank
+    this.plankHeight = 15;
+    this.plankWidth = 120;
+    this.plankSpeed = 10;
+
+    // The position of the plank. Planks are placed 80 pixels
+    // apart, and the x-position is random
     this.plankX = random(0, 300);
     this.plankY = 600 - i * 80;
+
+    // True when the character has already landed on this plank
     this.plankLandedOn = false;
 
+    // About 20% of the planks are breakable
     if (Math.random() > 0.8) {
       this.plankBreakable = true;
     } else {
