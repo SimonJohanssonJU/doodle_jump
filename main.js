@@ -1,10 +1,4 @@
-// We will not need any of these. All we need to
-// import are the classes, see row 11
-import generatePlatforms from "./platform.js";
-import setupPlatforms from "./platform.js";
 import deathScreen from "./deathscreen.js";
-
-// Fixed code with classes
 import Plank from "./platform.js";
 import Character from "./character.js";
 import StartScreen from "./startscreen.js";
@@ -20,10 +14,14 @@ let startScreen = new StartScreen();
 
 let score = 0;
 
-// Loop that creates an array of plank-objects and
-// sets up all the coordinates for the planks
-for (let i = 0; i < numberOfPlatforms; i++) {
-  plank[i] = new Plank(i);
+function setup() {
+  createCanvas(500, 700);
+
+  // Creates the planks here, because p5 functions like
+  // random() do not exist before p5 has started
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    plank[i] = new Plank(i);
+  }
 }
 
 function draw() {
@@ -68,30 +66,6 @@ function draw() {
   }
 }
 
-function setup() {
-  createCanvas(500, 700);
-}
-
-// Writes the score
-function drawScore() {
-  textAlign(LEFT, TOP);
-  noStroke();
-  fill("white");
-  textSize(24);
-  text("Score: " + score, 15, 15);
-}
-
-// Resets the characters position and makes new platforms
-function resetGame() {
-  character.reset();
-
-  score = 0;
-  //setupPlatforms(numberOfPlatforms);
-  for (let i = 0; i < numberOfPlatforms; i++) {
-    plank[i] = new Plank(i);
-  }
-}
-
 // Checks collision by looking where the characters feet
 // are as well as where they were to see if it is on a
 // plank, then sets its position to the planks y-position
@@ -122,3 +96,25 @@ function collisionDetection() {
     }
   }
 }
+
+// Writes the score
+function drawScore() {
+  textAlign(LEFT, TOP);
+  noStroke();
+  fill("white");
+  textSize(24);
+  text("Score: " + score, 15, 15);
+}
+
+// Resets the characters position and makes new platforms
+function resetGame() {
+  character.reset();
+
+  score = 0;
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    plank[i] = new Plank(i);
+  }
+}
+
+window.setup = setup;
+window.draw = draw;
