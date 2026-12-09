@@ -40,10 +40,13 @@ function draw() {
   }
   // Moves the character, checks for landing and shows the score
   character.characterMovement();
+  for (let i = 0; i < numberOfPlatforms; i++) {
+    if (plank[i].plankMoving) {
+      plank[i].movePlank();
+    }
+  }
   collisionDetection();
   drawScore();
-  // A second check. It is not needed, the first one is enough
-  collisionDetection();
 
   // Checks when the character is at y===200.
   // If it is, it stops and checks how much

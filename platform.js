@@ -4,7 +4,8 @@ export default class Plank {
     // The size and speed of every plank
     this.plankHeight = 15;
     this.plankWidth = 120;
-    this.plankSpeed = 10;
+    this.plankSpeed = 7;
+    this.plankType = 0;
 
     // The position of the plank. Planks are placed 80 pixels
     // apart, and the x-position is random
@@ -13,20 +14,28 @@ export default class Plank {
 
     // True when the character has already landed on this plank
     this.plankLandedOn = false;
+    this.plankBroken = false;
 
     // About 20% of the planks are breakable
-    if (Math.random() > 0.8) {
+    this.plankType = Math.random();
+    if (this.plankType > 0.8) {
       this.plankBreakable = true;
-      this.plankBroken = false;
-    } else {
+      this.plankMoving = false;
+    } else if (this.plankType < 0.2) {
       this.plankBreakable = false;
-      this.plankBroken = false;
+      this.plankMoving = true;
+    }
+    else {
+      this.plankBreakable = false;
+      this.plankMoving = false;
     }
 
     // Draws all the planks
     this.generatePlatforms = function () {
       if (this.plankBreakable) {
         fill("brown");
+      } else if (this.plankMoving) {
+        fill("white");
       } else {
         fill("green");
       }
@@ -43,14 +52,28 @@ export default class Plank {
       if (this.plankY > 750) {
         this.plankY = -50;
         this.plankX = random(0, 300);
+
         this.plankLandedOn = false;
-        if (Math.random() > 0.8 && !prevPlank) {
+        this.plankBroken = false;
+
+        this.plankType = Math.random();
+        if (this.plankType > 0.8 && !prevPlank) {
           this.plankBreakable = true;
-          this.plankBroken = false;
+          this.plankMoving = false;
+        } else if (this.plankType < 0.2) {
+          this.plankBreakable = false;
+          this.plankMoving = true;
         } else {
           this.plankBreakable = false;
-          this.plankBroken = false;
+          this.plankMoving = false;
         }
+      }
+    };
+
+    this.movePlank = function () {
+      this.plankX += this.plankSpeed;
+      if (this.plankX + this.plankWidth > 499 || this.plankX < 1) {
+        this.plankSpeed *= -1;
       }
     };
   }
