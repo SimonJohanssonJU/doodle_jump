@@ -32,7 +32,11 @@ function draw() {
   character.generateCharacter();
   // Draws the planks
   for (let i = 0; i < numberOfPlatforms; i++) {
-    plank[i].generatePlatforms(i);
+    if (plank[i].plankBroken) {
+      continue;
+    } else if (!plank[i].plankBroken) {
+      plank[i].generatePlatforms(i);
+    }
   }
   // Moves the character, checks for landing and shows the score
   character.characterMovement();
@@ -124,6 +128,8 @@ function collisionDetection() {
       }
       plank[i].plankLandedOn = true;
       break;
+    } else if (overlapsX && crossedTop && plank[i].plankBreakable && !plank[i].plankBroken) {
+      plank[i].plankBroken = true;
     }
   }
 }

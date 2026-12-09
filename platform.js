@@ -17,8 +17,10 @@ export default class Plank {
     // About 20% of the planks are breakable
     if (Math.random() > 0.8) {
       this.plankBreakable = true;
+      this.plankBroken = false;
     } else {
       this.plankBreakable = false;
+      this.plankBroken = false;
     }
 
     // Draws all the planks
@@ -44,8 +46,10 @@ export default class Plank {
         this.plankLandedOn = false;
         if (Math.random() > 0.8 && !prevPlank) {
           this.plankBreakable = true;
+          this.plankBroken = false;
         } else {
           this.plankBreakable = false;
+          this.plankBroken = false;
         }
       }
     };
