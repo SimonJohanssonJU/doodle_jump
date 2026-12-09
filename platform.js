@@ -16,19 +16,26 @@ export default class Plank {
     this.plankLandedOn = false;
     this.plankBroken = false;
 
-    // About 20% of the planks are breakable
-    this.plankType = Math.random();
-    if (this.plankType > 0.8) {
-      this.plankBreakable = true;
-      this.plankMoving = false;
-    } else if (this.plankType < 0.2) {
-      this.plankBreakable = false;
-      this.plankMoving = true;
-    }
-    else {
-      this.plankBreakable = false;
-      this.plankMoving = false;
-    }
+    // Sets the first planks to a normal planks so the 
+    // player can start the game. The rest are random
+    //if (i < 10) {
+    this.plankBreakable = false;
+    this.plankMoving = false;
+    /*} else {
+      // 20% chance that the planks are breakable, and 20% chance 
+      // that they are moving. The rest are normal planks.
+      this.plankType = Math.random();
+      if (this.plankType > 0.8) {
+        this.plankBreakable = true;
+        this.plankMoving = false;
+      } else if (this.plankType < 0.2) {
+        this.plankBreakable = false;
+        this.plankMoving = true;
+      } else {
+        this.plankBreakable = false;
+        this.plankMoving = false;
+      }
+    }*/
 
     // Draws all the planks
     this.generatePlatforms = function () {
