@@ -10,7 +10,7 @@ export default class Plank {
     // The position of the plank. Planks are placed 80 pixels
     // apart, and the x-position is random
     this.plankX = random(0, 300);
-    this.plankY = 600 - i * 80;
+    this.plankY = 640 - i * 80;
 
     // True when the character has already landed on this plank
     this.plankLandedOn = false;
@@ -56,8 +56,8 @@ export default class Plank {
     // not again, making sure there can not be 2 breakable
     // planks in a row.
     this.checkPlatformYPosition = function (prevPlank) {
-      if (this.plankY > 750) {
-        this.plankY = -50;
+      if (this.plankY > 700) {
+        this.plankY = -80;
         this.plankX = random(0, 300);
 
         this.plankLandedOn = false;
